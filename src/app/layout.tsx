@@ -65,6 +65,10 @@ export const metadata: Metadata = {
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,
 	},
+	// Google Search Console ownership check for https://narak-portfolio.vercel.app
+	verification: {
+		google: "rfKxTsFZJX_j6wCdtsqUoTaggwTa3nHndpQ2FRSeH1k",
+	},
 	robots: {
 		index: true,
 		follow: true,
