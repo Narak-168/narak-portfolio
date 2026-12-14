@@ -46,6 +46,10 @@ export function ProjectDetailModal({
 
 	if (!isOpen || !project) return null;
 
+	// UX/UI projects keep their Figma file in liveUrl; coding projects may add figmaUrl
+	const figmaHref =
+		project.figmaUrl || (project.projectType === "uxui" ? project.liveUrl : "");
+
 	return (
 		<AnimatePresence>
 			<div
@@ -183,16 +187,21 @@ export function ProjectDetailModal({
 										{t("projects.sourceCode")}
 									</a>
 								)}
-								{project.liveUrl && project.projectType === "uxui" ?
+								{figmaHref && (
 									<a
-										href={project.liveUrl}
+										href={figmaHref}
 										target='_blank'
 										rel='noopener noreferrer'
 										className='inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition-colors shadow-sm shadow-purple-600/20'>
 										<ExternalLink className='w-4 h-4' />
 										<span>Figma Prototype</span>
 									</a>
-								: project.liveUrl && project.statusTag !== "Console" ?
+								)}
+								{(
+									project.liveUrl &&
+									project.projectType === "coding" &&
+									project.statusTag !== "Console"
+								) ?
 									<a
 										href={project.liveUrl}
 										target='_blank'

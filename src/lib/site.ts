@@ -3,8 +3,9 @@
 // Single source of truth for SEO: metadata, sitemap, robots, manifest and the
 // social share image all read from here so the domain and wording stay in sync.
 
-// The custom domain is canonical; narak-portfolio.vercel.app serves the same site
-export const SITE_URL = "https://narak.dev";
+// Canonical address. narak.dev expired (Dec 2026), so the Vercel domain is used;
+// if a custom domain is added again, change it here and every SEO file follows
+export const SITE_URL = "https://narak-portfolio.vercel.app";
 
 export const SITE_NAME = "Narak Leng";
 

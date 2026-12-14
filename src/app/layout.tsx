@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 	publisher: SITE_NAME,
 	category: "technology",
 	// Canonical + hreflang are set per page (app/page.tsx and app/km/page.tsx) so
-	// each language version points at itself on narak.dev, not the vercel.app copy
+	// each language version points at itself on SITE_URL
 	formatDetection: {
 		email: false,
 		address: false,

@@ -80,12 +80,12 @@
 				"title": "Taskify",
 				"category": "Productivity & Kanban Board App",
 				"shortDescription": "A task management web application designed to help users create, organize, assign, and track tasks efficiently.",
-				"longDescription": "Taskify empowers agile teams and individual professionals to manage their projects effortlessly. Featuring visual Kanban drag-and-drop boards, customizable workflow stages, task priority flags, deadline reminders, and real-time team collaboration, it bridges the gap between clean UX and robust backend persistence.",
+				"longDescription": "Taskify is the front end of a task management app that helps teams plan and track work. It offers drag-and-drop Kanban boards, workspaces and categories, task checklists, To Do, In Progress and Completed views, and account features such as email OTP verification, password reset and Google sign-in. Data is loaded from a REST API through Redux Toolkit Query.",
 				"features": [
-					"Interactive Kanban boards with smooth drag-and-drop mechanics",
-					"Real-time task filtering by tag, priority, and assigned team members",
-					"RESTful Spring Boot API backend backed by PostgreSQL persistence",
-					"Responsive interface built with Tailwind CSS and TypeScript safety"
+					"Drag-and-drop Kanban board built with dnd-kit",
+					"Workspaces, categories and task checklists, with To Do, In Progress, Completed and Archive views",
+					"Sign-up with email OTP verification, password reset and Google sign-in",
+					"REST API data layer with Redux Toolkit Query, and forms validated with Formik and Yup"
 				]
 			},
 			"techdeal": {
@@ -102,26 +102,26 @@
 			},
 			"mobileApis": {
 				"title": "Mobile APIs | Spring Boot",
-				"category": "Backend RESTful APIs & Security",
-				"shortDescription": "High-performance backend RESTful APIs engineered with Spring Boot for mobile banking transactions and client account operations.",
-				"longDescription": "Engineered specifically for mobile banking client integration, Mobile APIs delivers a secure, production-tested stateless REST architecture. Features include role-based access control (RBAC), JWT authentication, transaction tracking, fund transfers, error handling middlewares, and interactive OpenAPI (Swagger) documentation.",
+				"category": "Backend RESTful APIs",
+				"shortDescription": "Backend RESTful APIs built with Spring Boot for a mobile banking app, managing customers and their bank accounts.",
+				"longDescription": "A Spring Boot REST API for a mobile banking app. It manages customers and their bank accounts: create, look up, update, disable and delete, with customers identified by phone number and accounts by account number. Data is stored in PostgreSQL through Spring Data JPA, incoming requests are checked with Bean Validation, entities are mapped to response DTOs with MapStruct, and errors come back as a consistent JSON error response.",
 				"features": [
-					"JWT token-based authentication and secure role-based endpoint authorization",
-					"Transactional banking endpoints for balance inquiry, deposits, and transfers",
-					"PostgreSQL relational schema with Hibernate/JPA repository layers",
-					"Interactive Swagger/OpenAPI documentation for smooth mobile client integration"
+					"Customer endpoints: create, list, look up by phone number, update and delete",
+					"Account endpoints: open, list, look up by account number or customer, update, disable and delete",
+					"PostgreSQL data model with Spring Data JPA for customers, accounts, KYC and transactions",
+					"Request validation, MapStruct DTO mapping and consistent JSON error responses"
 				]
 			},
 			"productInventory": {
 				"title": "Product Inventory Management | Java",
-				"category": "Core Java CLI & Stock System",
-				"shortDescription": "A console-based inventory management system developed in Core Java featuring CRUD operations, table formatting, pagination, and stock tracking.",
-				"longDescription": "Engineered to master object-oriented programming principles and system design in Java, this console application provides a complete terminal-based solution for warehouse management. It features custom ASCII tabular rendering, pagination for large datasets, search by barcode/name, and persistent data storage.",
+				"category": "Core Java Console App",
+				"shortDescription": "A console-based stock management program in Core Java for adding, viewing, editing and removing products, with an action history log.",
+				"longDescription": "A Java console homework project for the Full Stack Generation 01 course, built to practise object-oriented programming. You set up stocks with a number of catalog slots, then add products into slots, view the whole inventory as a table, edit or remove products (choosing the right one when several names match), and review a timestamped history of every action. Input is validated, so invalid numbers or slots are rejected instead of crashing the program.",
 				"features": [
-					"Interactive console-based menu with formatted ASCII table output",
-					"Full CRUD capabilities: create, read, update, delete, and restore products",
-					"In-memory pagination and fast search by ID, name, or product category",
-					"Robust input validation, exception handling, and persistent data storage"
+					"Set up stocks with catalog slots, then add products into the chosen slots",
+					"View all stocks and products in a formatted table",
+					"Edit or remove products by name, with a choice when several products match",
+					"Timestamped action history and input validation that rejects invalid numbers and slots"
 				]
 			},
 			"personalPortfolio": {

@@ -10,7 +10,10 @@ export interface Project {
 	longDescription: string;
 	technologies: string[];
 	githubUrl: string;
+	// Coding projects use liveUrl for the demo; UX/UI projects use it for the Figma file
 	liveUrl: string;
+	// Figma file for a coding project that also has a design (shown next to its links)
+	figmaUrl?: string;
 	previewImage: string;
 	features: string[];
 	architecture?: string;
@@ -62,8 +65,8 @@ export const personalInfo = {
 	name: "Narak Leng",
 	role: "Front-end Developer",
 	location: "Phnom Penh, Cambodia",
-	portfolio: "narak.dev",
-	portfolioUrl: "https://narak.dev",
+	portfolio: "narak-portfolio.vercel.app",
+	portfolioUrl: "https://narak-portfolio.vercel.app",
 	github: "Narak-168",
 	githubUrl: "https://github.com/Narak-168",
 	email: "narakleng168@gmail.com",
@@ -180,8 +183,12 @@ export const projectsData: Project[] = [
 			"PostgreSQL",
 			"Keycloak",
 		],
-		githubUrl: "https://github.com/Narak-168/exSTAD",
-		liveUrl: "https://exstad.narak.dev",
+		// hidden: repo is private, set back once public: https://github.com/Narak-168/exSTAD
+		githubUrl: "",
+		// hidden: this address does not exist yet: https://exstad.narak.dev
+		liveUrl: "",
+		figmaUrl:
+			"https://www.figma.com/design/yMUt0IWhuZurDVpXdERXHi/exSTAD?node-id=0-1&t=chknWGFbntBJv9tW-1",
 		previewImage: "/images/projectCover/EXSTAD.webp",
 		features: [
 			"Enterprise Single Sign-On (SSO) integration using Keycloak",
@@ -207,30 +214,37 @@ export const projectsData: Project[] = [
 		shortDescription:
 			"A task management web application designed to help users create, organize, assign, and track tasks efficiently.",
 		longDescription:
-			"Taskify empowers agile teams and individual professionals to manage their projects effortlessly. Featuring visual Kanban drag-and-drop boards, customizable workflow stages, task priority flags, deadline reminders, and real-time team collaboration, it bridges the gap between clean UX and robust backend persistence.",
+			"Taskify is the front end of a task management app that helps teams plan and track work. It offers drag-and-drop Kanban boards, workspaces and categories, task checklists, To Do, In Progress and Completed views, and account features such as email OTP verification, password reset and Google sign-in. Data is loaded from a REST API through Redux Toolkit Query.",
 		technologies: [
 			"React",
-			"TypeScript",
+			"JavaScript",
+			"Vite",
 			"Tailwind CSS",
-			"Spring Boot",
-			"PostgreSQL",
+			"Flowbite",
+			"Redux Toolkit",
+			"React Router",
+			"Formik & Yup",
+			"dnd-kit",
+			"Framer Motion",
+			"Google OAuth",
 		],
-		githubUrl: "https://github.com/Narak-168/Taskify",
-		liveUrl: "https://taskify.narak.dev",
+		githubUrl: "https://github.com/Foundation3rdGenScholarship/taskify-admin",
+		// hidden: this address does not exist yet: https://taskify.narak.dev
+		liveUrl: "",
 		previewImage: "/images/projectCover/TASKIFY.webp",
 		features: [
-			"Interactive Kanban boards with smooth drag-and-drop mechanics",
-			"Real-time task filtering by tag, priority, and assigned team members",
-			"RESTful Spring Boot API backend backed by PostgreSQL persistence",
-			"Responsive interface built with Tailwind CSS and TypeScript safety",
+			"Drag-and-drop Kanban board built with dnd-kit",
+			"Workspaces, categories and task checklists, with To Do, In Progress, Completed and Archive views",
+			"Sign-up with email OTP verification, password reset and Google sign-in",
+			"REST API data layer with Redux Toolkit Query, and forms validated with Formik and Yup",
 		],
 		architecture:
-			"Client-Server architecture with Spring Boot REST API & PostgreSQL DB",
+			"React single-page app (Vite) using Redux Toolkit Query to talk to a REST API",
 		stats: [
 			{ label: "Status", value: "Local" },
-			{ label: "Architecture", value: "REST API + SPA" },
-			{ label: "Frontend", value: "React + TS" },
-			{ label: "Backend", value: "Spring Boot" },
+			{ label: "Architecture", value: "SPA + REST API" },
+			{ label: "Frontend", value: "React + Vite" },
+			{ label: "State", value: "Redux Toolkit" },
 		],
 	},
 	{
@@ -250,8 +264,10 @@ export const projectsData: Project[] = [
 			"Spring Boot",
 			"PostgreSQL",
 		],
-		githubUrl: "https://github.com/Narak-168/TechDeal",
-		liveUrl: "https://techdeal.narak.dev",
+		// hidden: repo is private, set back once public: https://github.com/Narak-168/TechDeal
+		githubUrl: "",
+		// hidden: this address does not exist yet: https://techdeal.narak.dev
+		liveUrl: "",
 		previewImage: "/images/projectCover/TechDeal.webp",
 		features: [
 			"Interactive catalog with multi-facet filters (category, brand, price)",
@@ -273,36 +289,38 @@ export const projectsData: Project[] = [
 		title: "Mobile APIs | Spring Boot",
 		projectType: "coding",
 		statusTag: "Console",
-		category: "Backend RESTful APIs & Security",
+		category: "Backend RESTful APIs",
 		shortDescription:
-			"High-performance backend RESTful APIs engineered with Spring Boot for mobile banking transactions and client account operations.",
+			"Backend RESTful APIs built with Spring Boot for a mobile banking app, managing customers and their bank accounts.",
 		longDescription:
-			"Engineered specifically for mobile banking client integration, Mobile APIs delivers a secure, production-tested stateless REST architecture. Features include role-based access control (RBAC), JWT authentication, transaction tracking, fund transfers, error handling middlewares, and interactive OpenAPI (Swagger) documentation.",
+			"A Spring Boot REST API for a mobile banking app. It manages customers and their bank accounts: create, look up, update, disable and delete, with customers identified by phone number and accounts by account number. Data is stored in PostgreSQL through Spring Data JPA, incoming requests are checked with Bean Validation, entities are mapped to response DTOs with MapStruct, and errors come back as a consistent JSON error response.",
 		technologies: [
 			"Java",
 			"Spring Boot",
-			"Spring Security",
-			"JWT",
+			"Spring Data JPA",
+			"Hibernate",
 			"PostgreSQL",
-			"REST API",
-			"Swagger / OpenAPI",
+			"Bean Validation",
+			"Lombok",
+			"MapStruct",
+			"Gradle",
 		],
-		githubUrl: "https://github.com/Narak-168",
-		liveUrl: "https://github.com/Narak-168",
+		githubUrl: "https://github.com/Narak-168/spring-mobile-baking-apis",
+		// backend API, no live demo
+		liveUrl: "",
 		previewImage: "/images/projectCover/SPRING.webp",
 		features: [
-			"JWT token-based authentication and secure role-based endpoint authorization",
-			"Transactional banking endpoints for balance inquiry, deposits, and transfers",
-			"PostgreSQL relational schema with Hibernate/JPA repository layers",
-			"Interactive Swagger/OpenAPI documentation for smooth mobile client integration",
+			"Customer endpoints: create, list, look up by phone number, update and delete",
+			"Account endpoints: open, list, look up by account number or customer, update, disable and delete",
+			"PostgreSQL data model with Spring Data JPA for customers, accounts, KYC and transactions",
+			"Request validation, MapStruct DTO mapping and consistent JSON error responses",
 		],
-		architecture:
-			"Modular Spring Boot REST Architecture with Spring Security & PostgreSQL",
+		architecture: "Spring Boot REST API with Spring Data JPA and PostgreSQL",
 		stats: [
 			{ label: "Status", value: "Console" },
-			{ label: "Security", value: "Spring Security + JWT" },
-			{ label: "API Docs", value: "OpenAPI / Swagger" },
+			{ label: "API", value: "REST (v1)" },
 			{ label: "Database", value: "PostgreSQL" },
+			{ label: "Data access", value: "Spring Data JPA" },
 		],
 	},
 	{
@@ -310,34 +328,34 @@ export const projectsData: Project[] = [
 		title: "Product Inventory Management | Java",
 		projectType: "coding",
 		statusTag: "Console",
-		category: "Core Java CLI & Stock System",
+		category: "Core Java Console App",
 		shortDescription:
-			"A console-based inventory management system developed in Core Java featuring CRUD operations, table formatting, pagination, and stock tracking.",
+			"A console-based stock management program in Core Java for adding, viewing, editing and removing products, with an action history log.",
 		longDescription:
-			"Engineered to master object-oriented programming principles and system design in Java, this console application provides a complete terminal-based solution for warehouse management. It features custom ASCII tabular rendering, pagination for large datasets, search by barcode/name, and persistent data storage.",
+			"A Java console homework project for the Full Stack Generation 01 course, built to practise object-oriented programming. You set up stocks with a number of catalog slots, then add products into slots, view the whole inventory as a table, edit or remove products (choosing the right one when several names match), and review a timestamped history of every action. Input is validated, so invalid numbers or slots are rejected instead of crashing the program.",
 		technologies: [
 			"Java",
 			"OOP",
-			"CLI Tables",
-			"File I/O",
-			"JDBC",
-			"Data Structures",
+			"Collections (ArrayList)",
+			"Console I/O (Scanner)",
+			"Java Time API",
 		],
-		githubUrl: "https://github.com/Narak-168",
-		liveUrl: "https://github.com/Narak-168",
+		githubUrl: "https://github.com/Narak-168/Java-Product-Stock-Management-",
+		// console app, no live demo
+		liveUrl: "",
 		previewImage: "/images/projectCover/JAVA.webp",
 		features: [
-			"Interactive console-based menu with formatted ASCII table output",
-			"Full CRUD capabilities: create, read, update, delete, and restore products",
-			"In-memory pagination and fast search by ID, name, or product category",
-			"Robust input validation, exception handling, and persistent data storage",
+			"Set up stocks with catalog slots, then add products into the chosen slots",
+			"View all stocks and products in a formatted table",
+			"Edit or remove products by name, with a choice when several products match",
+			"Timestamped action history and input validation that rejects invalid numbers and slots",
 		],
-		architecture: "Core Java CLI Application with Modular OOP Design",
+		architecture: "Core Java console application with in-memory storage",
 		stats: [
 			{ label: "Status", value: "Console" },
 			{ label: "Language", value: "Core Java" },
 			{ label: "Interface", value: "CLI / Terminal" },
-			{ label: "Design", value: "OOP Principles" },
+			{ label: "Storage", value: "In-memory" },
 		],
 	},
 	{
@@ -350,9 +368,16 @@ export const projectsData: Project[] = [
 			"A responsive personal portfolio showcasing my development, UI/UX, and design work.",
 		longDescription:
 			"A developer portfolio crafted with an emphasis on minimalist aesthetics, subtle animations, typography hierarchy, and top-tier Lighthouse performance. Built with Next.js App Router, TypeScript, Tailwind CSS, and Motion, it features dynamic theme switching, bilingual Khmer/English support, interactive modal drawers, and responsive layouts across all viewports.",
-		technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Motion", "i18n"],
+		technologies: [
+			"Next.js",
+			"React",
+			"TypeScript",
+			"Tailwind CSS",
+			"Motion",
+			"Vercel",
+		],
 		githubUrl: "https://github.com/Narak-168/narak-portfolio",
-		liveUrl: "https://narak.dev",
+		liveUrl: "https://narak-portfolio.vercel.app",
 		previewImage: "/images/projectCover/personal-portfolio.webp",
 		features: [
 			"Lightning-fast Next.js App Router with server-side metadata optimization",
@@ -387,8 +412,10 @@ export const projectsData: Project[] = [
 			"Prototyping",
 			"User Research",
 		],
-		githubUrl: "https://github.com/Narak-168/exSTAD",
-		liveUrl: "https://www.figma.com",
+		// hidden: repo is private, set back once public: https://github.com/Narak-168/exSTAD
+		githubUrl: "",
+		liveUrl:
+			"https://www.figma.com/design/yMUt0IWhuZurDVpXdERXHi/exSTAD?node-id=0-1&t=chknWGFbntBJv9tW-1",
 		previewImage: "/images/ux-uiCover/exSTAD-ux_ui.webp",
 		features: [
 			"Comprehensive Figma design system with tokens for typography, spacing, and colors",
@@ -421,8 +448,9 @@ export const projectsData: Project[] = [
 			"Micro-Interactions",
 			"Wireframing",
 		],
-		githubUrl: "https://github.com/Narak-168/Taskify",
-		liveUrl: "https://www.figma.com",
+		githubUrl: "https://github.com/Foundation3rdGenScholarship/taskify-admin",
+		// hidden: placeholder, paste the public Figma link here
+		liveUrl: "",
 		previewImage: "/images/ux-uiCover/TASKIFY-ux_ui.webp",
 		features: [
 			"Ergonomic Kanban board layout tailored for agile sprint planning",
@@ -455,8 +483,10 @@ export const projectsData: Project[] = [
 			"Information Architecture",
 			"Mobile First",
 		],
-		githubUrl: "https://github.com/Narak-168/TechDeal",
-		liveUrl: "https://www.figma.com",
+		// hidden: repo is private, set back once public: https://github.com/Narak-168/TechDeal
+		githubUrl: "",
+		// hidden: placeholder, paste the public Figma link here
+		liveUrl: "",
 		previewImage: "/images/ux-uiCover/TechDeal-ux_ui.svg",
 		features: [
 			"Intuitive product discovery with multi-facet filters and comparative matrices",
@@ -489,8 +519,10 @@ export const projectsData: Project[] = [
 			"User Journey",
 			"Wireframing",
 		],
-		githubUrl: "https://github.com/Narak-168",
-		liveUrl: "https://www.figma.com",
+		// UX/UI only, no code repository
+		githubUrl: "",
+		liveUrl:
+			"https://www.figma.com/design/TWLjH7wwCGS0lj6VFsyMHh/Dambaul-Mini-Project?node-id=2311-3&t=DeYnsVBv4PrHMCun-1",
 		previewImage: "/images/ux-uiCover/Dambul-ux_ui.svg",
 		features: [
 			"Map-centric room discovery with radius filtering around major universities",
@@ -523,8 +555,10 @@ export const projectsData: Project[] = [
 			"Information Architecture",
 			"Prototyping",
 		],
-		githubUrl: "https://github.com/Narak-168",
-		liveUrl: "https://www.figma.com",
+		// UX/UI only, no code repository
+		githubUrl: "",
+		liveUrl:
+			"https://www.figma.com/design/bYnXpMbnKL3VjhY43A792V/ACLEDA-Cloning-G02?node-id=28-140&t=IwMqprjCBYtdYGfQ-1",
 		previewImage: "/images/ux-uiCover/Acleda-ux_ui.svg",
 		features: [
 			"Modernized mobile banking dashboard with quick-balance privacy toggle",
@@ -558,7 +592,8 @@ export const projectsData: Project[] = [
 			"Design Systems",
 			"Prototyping",
 		],
-		githubUrl: "https://github.com/Narak-168",
+		// UX/UI only, no code repository
+		githubUrl: "",
 		liveUrl:
 			"https://www.figma.com/design/Xu2dwFCb2NOvuV7pzybwA3/Public-School-MIS---Mobile-Screen?node-id=0-1&t=Cygll9Tuxt5DfX6w-1",
 		previewImage: "/images/ux-uiCover/PublicSchoolMIS-ux_ui.svg",
